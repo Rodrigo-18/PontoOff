@@ -1,19 +1,25 @@
 package com.example.pontooff1.entidades;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "pontos")
 public class Ponto {
 
     @PrimaryKey(autoGenerate = true)
-    public int id;
+    private int id;
 
-    public String data;
-    public String horarioInicial;
-    public String horarioIntervalo;
-    public String retornoIntervalo;
-    public String horarioSaida;
+    private String data;
+    private String horarioInicial;
+    private String horarioIntervalo;
+    private String retornoIntervalo;
+    private String horarioSaida;
+
+    @Ignore
+    private boolean selecionado; // usado apenas na tela
+
+    // --- getters e setters ---
 
     public int getId() {
         return id;
@@ -61,5 +67,13 @@ public class Ponto {
 
     public void setHorarioSaida(String horarioSaida) {
         this.horarioSaida = horarioSaida;
+    }
+
+    public boolean isSelecionado() {
+        return selecionado;
+    }
+
+    public void setSelecionado(boolean selecionado) {
+        this.selecionado = selecionado;
     }
 }

@@ -1,41 +1,65 @@
-package com.example.pontooff1.entidades;
+package com.example.pontooff1;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.pontooff1.R;
+import com.example.pontooff1.entidades.Ponto;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class PontoAdapter extends RecyclerView.Adapter<PontoAdapter.ViewHolder> {
 
-    List<Ponto> lista;
+    private final List<Ponto> lista;
 
     public PontoAdapter(List<Ponto> lista) {
         this.lista = lista;
+    }
+
+    // Retorna os itens selecionados
+    public List<Ponto> getSelecionados() {
+        List<Ponto> selecionados = new ArrayList<>();
+        for (Ponto p : lista) {
+            if (p.isSelecionado()) {
+                selecionados.add(p);
+            }
+        }
+        return selecionados;
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(android.R.layout.simple_list_item_2, parent, false);
+                .inflate(R.layout.item_ponto, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        Ponto r = lista.get(position);
+        Ponto p = lista.get(position);
 
-        holder.text1.setText("Data: " + r.data);
-        holder.text2.setText(
-                "Entrada: " + r.horarioInicial +
-                        " | Intervalo: " + r.horarioIntervalo +
-                        " | Retorno: " + r.retornoIntervalo +
-                        " | Saída: " + r.horarioSaida
+        holder.txtPonto.setText(
+                "Data: " + p.getData() +
+                        "\nEntrada: " + p.getHorarioInicial() +
+                        " | Intervalo: " + p.getHorarioIntervalo() +
+                        " | Retorno: " + p.getRetornoIntervalo() +
+                        " | Saída: " + p.getHorarioSaida()
+        );
+
+        // Evita bug de reciclagem
+        holder.checkBox.setOnCheckedChangeListener(null);
+        holder.checkBox.setChecked(p.isSelecionado());
+
+        holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) ->
+                p.setSelecionado(isChecked)
         );
     }
 
@@ -45,12 +69,14 @@ public class PontoAdapter extends RecyclerView.Adapter<PontoAdapter.ViewHolder> 
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView text1, text2;
 
-        ViewHolder(View itemView) {
+        TextView txtPonto;
+        CheckBox checkBox;
+
+        ViewHolder(@NonNull View itemView) {
             super(itemView);
-            text1 = itemView.findViewById(android.R.id.text1);
-            text2 = itemView.findViewById(android.R.id.text2);
+            txtPonto = itemView.findViewById(R.id.txtPonto);
+            checkBox = itemView.findViewById(R.id.checkSelecionado);
         }
     }
 }
